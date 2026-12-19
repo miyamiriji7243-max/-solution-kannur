@@ -1,6 +1,7 @@
 
+HTML
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,11 +17,12 @@ body{
 header{
  background:#1264d8;
  color:white;
- padding:25px 20px;
+ padding:28px 20px;
+ text-align:center;
  border-radius:0 0 25px 25px;
 }
-header h1{margin:0;font-size:27px}
-header p{margin-bottom:0}
+header h1{margin:0;font-size:28px}
+header p{margin:10px 0 0}
 .lang{
  float:right;
  background:white;
@@ -29,15 +31,15 @@ header p{margin-bottom:0}
  padding:9px 14px;
  border-radius:20px;
 }
-main{padding:20px}
-h2{font-size:21px}
+main{padding:20px;max-width:600px;margin:auto}
 .card{
  background:white;
  padding:20px;
- margin:15px 0;
+ margin:16px 0;
  border-radius:16px;
  box-shadow:0 3px 12px #dce5f5;
 }
+h2{font-size:21px}
 .btn{
  display:block;
  width:100%;
@@ -50,7 +52,7 @@ h2{font-size:21px}
  margin-top:12px;
 }
 .green{background:#07965a}
-input,textarea,select{
+input,select,textarea{
  width:100%;
  padding:13px;
  margin:8px 0;
@@ -64,92 +66,106 @@ footer{text-align:center;padding:20px;color:#64748b}
 <body>
 
 <header>
-<button class="lang" onclick="toggleLang()">മലയാളം</button>
+<button class="lang" onclick="toggleLang()">മലയാളം / EN</button>
 <h1>💙 SOLUTION Kannur</h1>
-<p id="tag">Helping people, Building income</p>
+<p id="tag">Helping People, Building Income</p>
 </header>
 
 <main>
+
 <div class="card">
-<h2 id="welcome">Welcome to SOLUTION Kannur!</h2>
-<p id="intro">A platform to help people and earn small income.</p>
+<h2 id="welcome">SOLUTION-ലേക്ക് സ്വാഗതം!</h2>
+<p id="intro">നിങ്ങൾക്ക് സഹായം ആവശ്യമുണ്ടോ? അല്ലെങ്കിൽ മറ്റുള്ളവരെ സഹായിക്കണോ?</p>
 </div>
 
-<h2 id="choose">What do you need?</h2>
+<h2 id="choose">നിങ്ങൾക്ക് എന്താണ് വേണ്ടത്?</h2>
 
 <div class="card">
 <h2>🙋 Need Help?</h2>
-<p id="helptext">Find people who can help you.</p>
-<button class="btn" onclick="showForm('help')">Request Help</button>
+<p id="helptext">നിങ്ങൾക്ക് ആവശ്യമുള്ള സഹായം ഇവിടെ അറിയിക്കാം.</p>
+<button class="btn" onclick="showForm('help')">സഹായം ആവശ്യപ്പെടുക</button>
 </div>
 
 <div class="card">
 <h2>🤝 Want to Help?</h2>
-<p id="worktext">Help others and earn money.</p>
-<button class="btn green" onclick="showForm('work')">Offer Help</button>
+<p id="worktext">മറ്റുള്ളവരെ സഹായിച്ച് വരുമാനം നേടാം.</p>
+<button class="btn green" onclick="showForm('work')">സഹായിക്കാൻ തയ്യാറാണ്</button>
 </div>
 
 <div class="card" id="form" style="display:none">
-<h2 id="formtitle">Your Details</h2>
-<input id="name" placeholder="Your Name">
-<input id="phone" placeholder="Phone Number">
-<select id="category">
-<option>Choose Service</option>
+<h2 id="formtitle">നിങ്ങളുടെ വിവരങ്ങൾ</h2>
+
+<form onsubmit="sendRequest(event)">
+<input id="name" placeholder="നിങ്ങളുടെ പേര്" required>
+<input id="phone" type="tel" placeholder="ഫോൺ നമ്പർ" required>
+
+<select id="category" required>
+<option value="">സേവനം തിരഞ്ഞെടുക്കുക</option>
 <option>Shopping</option>
 <option>Delivery</option>
 <option>Home Help</option>
 <option>Other</option>
 </select>
-<textarea id="details" placeholder="Describe your need"></textarea>
-<button class="btn" onclick="sendRequest()">Submit</button>
+
+<textarea id="details" placeholder="കൂടുതൽ വിവരങ്ങൾ" required></textarea>
+
+<button class="btn" type="submit">Submit</button>
+</form>
 </div>
+
 </main>
 
 <footer>© 2026 SOLUTION Kannur</footer>
 
 <script>
 let mode="help";
-let malayalam=false;
+let malayalam=true;
 
 function showForm(type){
  mode=type;
  document.getElementById("form").style.display="block";
  document.getElementById("formtitle").innerText=
- type==="help"?"Request Help Details":"Offer Your Service";
- document.getElementById("form").scrollIntoView();
+ type==="help"?"സഹായം ആവശ്യപ്പെടാനുള്ള വിവരങ്ങൾ":"സഹായിക്കാൻ താൽപര്യമുള്ളവരുടെ വിവരങ്ങൾ";
+ document.getElementById("form").scrollIntoView({behavior:"smooth"});
 }
 
-function sendRequest(){
+function sendRequest(e){
+ e.preventDefault();
+
  let name=document.getElementById("name").value;
  let phone=document.getElementById("phone").value;
+ let category=document.getElementById("category").value;
  let details=document.getElementById("details").value;
- if(!name||!phone||!details){
- alert("Please fill all details");
- return;
- }
- alert("Thank you "+name+"! Your information is ready. Backend connection is needed to receive requests.");
+
+ let message="SOLUTION Kannur\n"+
+ "Type: "+mode+"\n"+
+ "Name: "+name+"\n"+
+ "Phone: "+phone+"\n"+
+ "Service: "+category+"\n"+
+ "Details: "+details;
+
+ let url="https://wa.me/?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
 }
 
 function toggleLang(){
  malayalam=!malayalam;
+
  document.getElementById("tag").innerText=malayalam?
- "ആളുകളെ സഹായിക്കാം, വരുമാനം നേടാം":
- "Helping people, Building income";
+ "Helping People, Building Income":
+ "Helping People, Building Income";
+
  document.getElementById("welcome").innerText=malayalam?
- "SOLUTION Kannur-ലേക്ക് സ്വാഗതം!":
- "Welcome to SOLUTION Kannur!";
+ "SOLUTION-ലേക്ക് സ്വാഗതം!":"Welcome to SOLUTION Kannur!";
+
  document.getElementById("intro").innerText=malayalam?
- "സഹായിക്കാനും ചെറിയ വരുമാനം നേടാനുമുള്ള പ്ലാറ്റ്ഫോം.":
- "A platform to help people and earn small income.";
+ "നിങ്ങൾക്ക് സഹായം ആവശ്യമുണ്ടോ? അല്ലെങ്കിൽ മറ്റുള്ളവരെ സഹായിക്കണോ?":
+ "Do you need help or want to help others?";
+
  document.getElementById("choose").innerText=malayalam?
  "നിങ്ങൾക്ക് എന്താണ് വേണ്ടത്?":"What do you need?";
- document.getElementById("helptext").innerText=malayalam?
- "നിങ്ങളെ സഹായിക്കാൻ ആളുകളെ കണ്ടെത്താം.":
- "Find people who can help you.";
- document.getElementById("worktext").innerText=malayalam?
- "മറ്റുള്ളവരെ സഹായിച്ച് വരുമാനം നേടാം.":
- "Help others and earn money.";
 }
 </script>
+
 </body>
 </html>
